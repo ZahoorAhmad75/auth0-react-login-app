@@ -1,16 +1,61 @@
-# React + Vite
+# Auth0 React Login App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React + Vite app that implements **Login and Signup** using **Auth0 Universal Login**.
 
-Currently, two official plugins are available:
+I built this project to learn **authentication and access management (IAM)** with Auth0.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Login and Signup buttons with a clean, centered UI
+- Secure authentication handled by Auth0 (the app never sees the user's password)
+- Signup screen opens directly using `screen_hint: "signup"`
+- Redirect back to the app after successful login
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- Auth0 React SDK (`@auth0/auth0-react`)
+- HTML, CSS, JavaScript
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How It Works
+
+1. The user clicks **Login** or **Signup**.
+2. The app calls `loginWithRedirect()` and sends the user to the Auth0 Universal Login page.
+3. The user enters their credentials on the Auth0 page.
+4. After successful authentication, Auth0 redirects the user back to the app (callback URL).
+5. The Auth0 SDK exchanges the returned code for tokens using the Authorization Code Flow with PKCE.
+
+## Auth0 Setup
+
+1. Create an Auth0 account and a tenant.
+2. Create a new application of type **Single Page Application**.
+3. In the application settings, set these to `http://localhost:5173`:
+   - Allowed Callback URLs
+   - Allowed Logout URLs
+   - Allowed Web Origins
+
+## Getting Started
+
+1. Clone the repository:
+   git clone https://github.com/ZahoorAhmad75/auth0-react-login-app.git
+2. Go to the project folder:
+   cd auth0-react-login-app
+3. Install the dependencies:
+   npm install
+4. Open `src/main.jsx` and replace the Auth0 `domain` and `clientId` with your own values.
+5. Start the app:
+   npm run dev
+6. Open http://localhost:5173 in your browser.
+
+## What I Learned
+
+- The difference between authentication and authorization
+- How Universal Login and the redirect flow work
+- What a Single Page Application is and why callback URLs are needed
+- How to configure an Auth0 application and tenant
+
+## Author
+
+Zahoor Ahmad
+GitHub: https://github.com/ZahoorAhmad75
